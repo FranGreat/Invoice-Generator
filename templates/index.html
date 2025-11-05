@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        .container { max-width: 800px; margin: auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .full-width { grid-column: 1 / -1; }
+        label { display: block; margin-bottom: .5em; }
+        input, textarea { width: 100%; padding: .5em; box-sizing: border-box; }
+        .line-items { margin-top: 1em; }
+        .line-item { display: flex; gap: 1em; margin-bottom: .5em; }
+        .line-item input { flex: 1; }
+        button { padding: .5em 1em; background-color: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Invoice Generator</h1>
+        <form action="/generate_invoice" method="post">
+            <div class="form-grid">
+                <div>
+                    <h2>Your Information</h2>
+                    <label for="your_company">Your Company Name:</label>
+                    <input type="text" id="your_company" name="your_company" required>
+                    <label for="your_address">Your Address:</label>
+                    <textarea id="your_address" name="your_address" rows="3" required></textarea>
+                    <label for="your_website">Your Website (Optional):</label>
+                    <input type="text" id="your_website" name="your_website">
+                </div>
+                <div>
+                    <h2>Client Information</h2>
+                    <label for="client_name">Client Name:</label>
+                    <input type="text" id="client_name" name="client_name" required>
+                    <label for="client_address">Client's Address:</label>
+                    <textarea id="client_address" name="client_address" rows="3" required></textarea>
+                </div>
+                <div class="full-width">
+                    <h2>Invoice Information</h2>
+                    <div class="form-grid">
+                        <div>
+                            <label for="invoice_number">Invoice Number:</label>
+                            <input type="text" id="invoice_number" name="invoice_number" required>
+                        </div>
+                        <div>
+                            <label for="issued_date">Issued Date:</label>
+                            <input type="date" id="issued_date" name="issued_date" required>
+                        </div>
+                        <div>
+                            <label for="due_date">Due Date:</label>
+                            <input type="date" id="due_date" name="due_date" required>
+                        </div>
+                        <div>
+                            <label for="purchase_order">Purchase Order:</label>
+                            <input type="text" id="purchase_order" name="purchase_order">
+                        </div>
+                        <div>
+                            <label for="supplier_id">Supplier ID:</label>
+                            <input type="text" id="supplier_id" name="supplier_id">
+                        </div>
+                    </div>
+                </div>
+                <div class="full-width line-items">
+                    <h2>Line Items</h2>
+                    <div id="line-items-container">
+                        <div class="line-item">
+                            <input type="text" name="description[]" placeholder="Description" required>
+                            <input type="number" name="amount[]" placeholder="Amount/Quantity" step="any" required>
+                            <input type="number" name="unit_price[]" placeholder="Unit Price" step="any" required>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addLineItem()">Add Item</button>
+                </div>
+
+                <div class="full-width">
+                    <h2>Payment Method</h2>
+                    <label for="payment_method">Payment Method Details:</label>
+                    <textarea id="payment_method" name="payment_method" rows="4"></textarea>
+                </div>
+                <div class="full-width">
+                    <h2>Remarks</h2>
+                    <label for="remarks">Remarks / Payment Instructions:</label>
+                    <textarea id="remarks" name="remarks" rows="4"></textarea>
+                </div>
+            </div>
+            <br>
+            <button type="submit" class="full-width">Generate Invoice</button>
+        </form>
+    </div>
+
+    <script>
+        function addLineItem() {
+            const container = document.getElementById('line-items-container');
+            const newItem = document.createElement('div');
+            newItem.className = 'line-item';
+            newItem.innerHTML = `
+                <input type="text" name="description[]" placeholder="Description">
+                <input type="number" name="amount[]" placeholder="Amount/Quantity" step="any">
+                <input type="number" name="unit_price[]" placeholder="Unit Price" step="any">
+            `;
+            container.appendChild(newItem);
+        }
+    </script>
+</body>
+</html>
